@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Account</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            width: 400px;
+            max-width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-control label {
+            display: inline-block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            font-size: 14px;
+            display: block;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #999;
+            width: 18px;
+            height: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2575fc;
+        }
+
+        .input-wrapper input:focus + svg {
+            color: #2575fc;
+        }
+
+        .form-control.success input {
+            border-color: #2ecc71;
+        }
+
+        .form-control.error input {
+            border-color: #e74c3c;
+        }
+
+        .form-control small {
+            color: #e74c3c;
+            position: absolute;
+            bottom: -18px;
+            left: 0;
+            visibility: hidden;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .form-control.error small {
+            visibility: visible;
+        }
+
+        button {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:hover {
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>Create Account</h2>
+        </div>
+        
+        <form id="form" novalidate>
+            <div class="form-control">
+                <label for="username">Full Name</label>
+                <div class="input-wrapper">
+                    <input type="text" placeholder="Enter your Full Name" id="username">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <small>Error message</small>
+            </div>
+
+            <div class="form-control">
+                <label for="email">Email</label>
+                <div class="input-wrapper">
+                    <input type="email" placeholder="example@email.com" id="email">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <small>Error message</small>
+            </div>
+
+            <div class="form-control">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input type="password" placeholder="Minimum 6 characters" id="password">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <small>Error message</small>
+            </div>
+
+            <div class="form-control">
+                <label for="checkPassword">Confirm Password</label>
+                <div class="input-wrapper">
+                    <input type="password" placeholder="Repeat password" id="checkPassword">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <small>Error message</small>
+            </div>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('form');
+        const username = document.getElementById('username');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const checkPassword = document.getElementById('checkPassword');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            checkInputs();
+        });
+
+        function checkInputs() {
+            const usernameValue = username.value.trim();
+            const emailValue = email.value.trim();
+            const passwordValue = password.value.trim();
+            const checkPasswordValue = checkPassword.value.trim();
+            let isValid = true;
+
+            if(usernameValue === '') {
+                setErrorFor(username, 'Name cannot be blank');
+                isValid = false;
+            } else {
+                setSuccessFor(username);
+            }
+
+            if(emailValue === '') {
+                setErrorFor(email, 'Email cannot be blank');
+                isValid = false;
+            } else if (!isEmail(emailValue)) {
+                setErrorFor(email, 'Not a valid email');
+                isValid = false;
+            } else {
+                setSuccessFor(email);
+            }
+
+            if(passwordValue === '') {
+                setErrorFor(password, 'Password cannot be blank');
+                isValid = false;
+            } else if (passwordValue.length < 6) {
+                setErrorFor(password, 'Password must be at least 6 characters');
+                isValid = false;
+            } else {
+                setSuccessFor(password);
+            }
+
+            if(checkPasswordValue === '') {
+                setErrorFor(checkPassword, 'Please confirm password');
+                isValid = false;
+            } else if(passwordValue !== checkPasswordValue) {
+                setErrorFor(checkPassword, 'Passwords do not match');
+                isValid = false;
+            } else {
+                setSuccessFor(checkPassword);
+            }
+
+            if(isValid) {
+                alert("Registration Successful!");
+                form.reset();
+                removeClasses();
+            }
+        }
+
+        function setErrorFor(input, message) {
+            const formControl = input.parentElement.parentElement;
+            const small = formControl.querySelector('small');
+            formControl.className = 'form-control error';
+            small.innerText = message;
+        }
+
+        function setSuccessFor(input) {
+            const formControl = input.parentElement.parentElement;
+            formControl.className = 'form-control success';
+        }
+
+        function removeClasses() {
+            const formControls = document.querySelectorAll('.form-control');
+            formControls.forEach(control => {
+                control.className = 'form-control';
+            });
+        }
+
+        function isEmail(email) {
+            return /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(email);
+        }
+    </script>
+</body>
+</html>
